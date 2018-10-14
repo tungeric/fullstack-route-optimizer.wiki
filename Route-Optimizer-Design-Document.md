@@ -6,7 +6,9 @@ Scenario 2: you're a delivery service and you have 20 packages to deliver to 20 
 That's what this app is intended for. Let's create something to allow people to add addresses to a list and figure out which would be the most efficient route to take to hit all of those addresses. Let's do this.
 
 ## Schema
+
 First we'll need to iron down the structure of this application. Let's start with the most simple: addresses
+
 ### Address
 * street_number [string]
 * route [string]
@@ -18,3 +20,10 @@ First we'll need to iron down the structure of this application. Let's start wit
 * formatted_address [string] (not null)
 * lat [float] (not null)
 * lng [float] (not null)
+
+To organize our addresses, we'll need to put them into route "buckets", each of which will have a "base" address. Bases will correspond to a single address.
+
+### Base
+has_one: :address
+* name [string] (not null)
+* address_id [integer] (not null)
