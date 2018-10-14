@@ -7,7 +7,7 @@ That's what this app is intended for. Let's create something to allow people to 
 
 ## Schema
 
-First we'll need to iron down the structure of this application. Let's start with the most simple: addresses
+First we'll need to iron down the structure of this application. Let's start with the most simple: addresses. These fields will more or less mirror what we get from the Google Maps API.
 
 ### Address
 * street_number [string]
