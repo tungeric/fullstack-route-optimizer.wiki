@@ -24,6 +24,22 @@ First we'll need to iron down the structure of this application. Let's start wit
 To organize our addresses, we'll need to put them into route "buckets", each of which will have a "base" address. Bases will correspond to a single address.
 
 ### Base
-has_one: :address
-* name [string] (not null)
+has_one :address
+* name [string]
 * address_id [integer] (not null)
+
+### Route
+has_one :base 
+has_many :route_addresses
+* name [string]
+* base_id [integer]
+
+We'll put the addresses into each route using an entity "route_addresses". Route addresses will know which route address is ahead or behind it but nothing else.
+
+### Route_address
+has_one :address
+has_one :route
+* route_id [integer] (not null)
+* address_id [integer] (not null)
+* prev_route_address_id [integer]
+* next_route_address_id [integer]
