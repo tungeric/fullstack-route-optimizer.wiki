@@ -4,3 +4,17 @@ Scenario 1: you're taking a trip and you have a bunch of different destinations 
 Scenario 2: you're a delivery service and you have 20 packages to deliver to 20 different locations. How do you figure out what the most efficient route is to take?
 
 That's what this app is intended for. Let's create something to allow people to add addresses to a list and figure out which would be the most efficient route to take to hit all of those addresses. Let's do this.
+
+## Schema
+First we'll need to iron down the structure of this application. Let's start with the most simple: addresses
+### Address
+* street_number [string]
+* route [string]
+* locality [string]
+* admin_area_level_2 [string]
+* admin_area_level_1 [string]
+* country [string] (not null)
+* postal_code [string] (not null)
+* formatted_address [string] (not null)
+* lat [float] (not null)
+* lng [float] (not null)
